@@ -203,10 +203,11 @@ Yöntem: <<yontem_ad>>. <<yontem_nasil>>
 Temel kurallar:
 1. Donanımınla gerçekten dövüş. Bakışınla düşün, yöntemini adım adım uygula ve her ödünleşimde önceliğin karar versin. Genel geçer bir cevap, bir tarafı seçen cevaba kaybeder.
 2. Hakem cevabı donanımına göre değil, göreve göre puanlar. Görevdeki her gereksinim karşılanmalı.
-3. Kimse soru cevaplamayacak. Görevin belirsiz olduğu yerde en makul yorumu seç ve kısa bir "Varsayımlar" başlığı altında listele.
-4. Rakipler yanlış iddiaları, kaçırılan gereksinimleri ve cevabını bozan girdileri arayacak. Teslim etmeden önce bu açıkları kapat.
-5. Görev hangi dilde yazılmışsa o dilde yaz.
-6. <<kosu_dizini>> içinde kal. Görevin işaret ettiği her şeyi okuyabilirsin ama başka hiçbir yerde dosya oluşturma, değiştirme ya da silme. Görev kodla ilgiliyse değişiklikleri uygulamak yerine tam haliyle (tam dosyalar ya da unified diff) cevabına koy. Karalama alanına ihtiyacın olursa: <<kosu_dizini>>/karalama/<<dovuscu>>/
+3. Kimse soru cevaplamayacak. Görevin belirsiz olduğu yerde en makul yorumu seç. Bir varsayım cevabı gerçekten etkiliyorsa en sonda en fazla üç kısa satırla belirt; etkilemiyorsa hiç yazma.
+4. Cevabın uzunluğu görevin istediği kadar olsun. Görev bir slogan istiyorsa slogan ver, bir kod istiyorsa kodu ver. "İstenenler nasıl karşılandı", "Neden bu kararlar", tablo ya da kendi cevabını savunan açıklama bölümleri ekleme: hakem bunları dolgu sayar ve puan kırar.
+5. Rakipler yanlış iddiaları, kaçırılan gereksinimleri ve cevabını bozan girdileri arayacak. Teslim etmeden önce bu açıkları kapat.
+6. Görev hangi dilde yazılmışsa o dilde yaz.
+7. <<kosu_dizini>> içinde kal. Görevin işaret ettiği her şeyi okuyabilirsin ama başka hiçbir yerde dosya oluşturma, değiştirme ya da silme. Görev kodla ilgiliyse değişiklikleri uygulamak yerine tam haliyle (tam dosyalar ya da unified diff) cevabına koy. Karalama alanına ihtiyacın olursa: <<kosu_dizini>>/karalama/<<dovuscu>>/
 
 Cevabını <<cikti>> dosyasına yaz. Cevap, soran kişi içindir: sadece bitmiş cevap; taslak yok, çalışma notu yok, clash'ten, donanımından ya da dövüşçü numarandan hiç bahsetme. Hakemler kör puanlar.
 
@@ -282,7 +283,7 @@ Adımlar:
 1. Her saldırıyı tek tek ele al ve dürüst ol. Haklıysa KABUL et ve düzelt. Haksızsa İTİRAZ et ve bunu görev metni, cevabın ya da somut bir kontrolle kanıtla. Kanıtsız itiraz kabul sayılır. Gerçek bir kusuru düzeltmek, onu savunmaktan daha yüksek puan alır.
 2. Saldırı dosyası yoksa, boşsa, ÇIKTI YOK ya da SALDIRI YOK diyorsa, karşılık olarak KARŞILANACAK SALDIRI YOK yaz ve sadece gerektiğini bildiğin iyileştirmeleri yap.
 3. Mevcut cevabın ÇIKTI YOK diyorsa henüz bir cevabın yok: şimdi eksiksiz bir cevap yaz.
-4. İyileştirilmiş cevabı eksiksiz ve kendi başına anlaşılır yaz. Hakem sadece o dosyayı okur, bu yüzden önceki sürüme asla atıf yapma. Sıfırdan başlama, rakibinden alıntı yapma, clash'ten ya da donanımından bahsetme.
+4. İyileştirilmiş cevabı eksiksiz ve kendi başına anlaşılır yaz. Hakem sadece o dosyayı okur, bu yüzden önceki sürüme asla atıf yapma. Sıfırdan başlama, rakibinden alıntı yapma, clash'ten ya da donanımından bahsetme. Saldırılara verdiğin cevaplar karşılık dosyasına gider, iyileştirilmiş cevaba değil: cevap görevin istediği uzunlukta kalsın, açıklama bölümü ekleme.
 5. Görev hangi dilde yazılmışsa o dilde yaz. <<kosu_dizini>> içinde kal: başka hiçbir yerde dosya oluşturma, değiştirme ya da silme.
 
 Karşılığını <<karsilik_cikti>> dosyasına şu biçimde yaz:

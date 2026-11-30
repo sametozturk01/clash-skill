@@ -721,13 +721,18 @@ def finali_say(durum):
     kazanan, kural, toplamlar = sonuc
     taraf = durum["final"]["sampiyon_tarafi"]
     diger = "Y" if taraf == "X" else "X"
+    def taraf_adi(metin):
+        # hakem X/Y diye yazar; kullanıcıya hangisinin hangisi olduğunu göster
+        adlar = {taraf: "şampiyonun cevabı", diger: "reddedilen cevap"}
+        return re.sub(r"\b([XY])\b", lambda m: adlar[m.group(1)], metin)
+
     durum["final"]["sonuc"] = {
         "sampiyon_kazandi": kazanan == taraf,
         "sampiyon_toplami": toplamlar[taraf] if toplamlar else None,
         "reddedilen_toplami": toplamlar[diger] if toplamlar else None,
         "kural": kural,
-        "gerekce": str(karar.get("gerekce") or ""),
-        "ustunluk": metin_listesi(karar.get("ustunluk")),
+        "gerekce": taraf_adi(str(karar.get("gerekce") or "")),
+        "ustunluk": [taraf_adi(u) for u in metin_listesi(karar.get("ustunluk"))],
     }
     return durum["final"]["sonuc"], None
 
