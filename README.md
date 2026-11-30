@@ -13,9 +13,6 @@ rakibinin cevabına saldırır, aldığı saldırılara karşılık verip kendi 
 hakem de maçı yazılı bir puan kartıyla puanlar. Kaybeden elenir. 64 → 32 → 16 → 8 → 4 → 2 → 1.
 
 Sonunda ayakta kalan tek cevabı, yol boyunca atlattığı saldırıları ve kaç tur sürdüğünü alırsın.
-Turnuvayı da tarayıcıda canlı izlersin:
-
-![Clash turnuva ağacı](docs/turnuva.png)
 
 **Projene dokunmaz.** Bütün alt-ajanlar `.clash/` içinde çalışır. Kazanan cevap sana gelir, onu
 kullanıp kullanmamak senin kararın.
@@ -228,7 +225,6 @@ skills/clash/donanimlar.json   16 bakış, 10 yöntem, 12 öncelik. İstediğin 
 skills/clash/puan-karti.md     her hakemin puanladığı beş ölçüt
 tests/test_clash.py            testler
 tests/kuru_calistir.py         token harcamadan deneme turnuvası
-docs/turnuva.png               README'deki görsel
 ```
 
 ## Yapan
