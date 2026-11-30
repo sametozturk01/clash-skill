@@ -61,8 +61,12 @@ kurulacak bir şey yok.
 ```
 
 Tek başına `/clash`, son isteğini görev, beğenmediğin cevabı da yenilmesi gereken cevap olarak alır.
-Eğik çizgi olmadan da devreye girebilir: "bu kötü bir cevap, yarıştır şunları" gibi bir şey
-dediğinde. Kendiliğinden başladığında, bir şey harcamadan önce sorar.
+
+**Komut yazmana bile gerek yok.** Claude'un bir cevabını beğenmediğini söylediğin an ("beğenmedim",
+"olmamış", "yanlış", "tekrar dene", "bad answer"...) Clash kendiliğinden devreye girer ve sormadan
+8 dövüşçülük bir turnuva başlatır (`--mini`, 44 alt-ajan çağrısı). Beğenmediğin cevap finalde kör
+olarak şampiyonla karşılaştırılır. Durdurmak için "dur" de; daha büyük bir turnuva için
+`/clash --hizli` ya da `/clash --sayi 64` yaz.
 
 | bayrak | ne yapar |
 | --- | --- |
@@ -128,10 +132,10 @@ Bitince `clash.py gorsel --paylas` sayfanın paylaşılabilir sürümünü yazar
 yeter; onu yayınlayıp linkini verir.
 
 Token harcamadan görmek istersen, sahte alt-ajanlarla tam bir turnuva çalıştıran bir deneme var.
-Sayfayı açar, maçlar oynandıkça dolduğunu izlersin:
+`--ac` ile sayfayı açar, maçlar oynandıkça dolduğunu izlersin:
 
 ```bash
-python3 tests/kuru_calistir.py --sayi 16 --red --canli 1.5
+python3 tests/kuru_calistir.py --sayi 16 --red --canli 1.5 --ac
 ```
 
 ## Maliyeti
@@ -169,7 +173,7 @@ python3 clash.py ilerle                            # kaybedenleri ele, kazananla
 python3 clash.py tablo                             # tur tur ayakta kalanlar ve elenenler
 python3 clash.py sampiyon                          # kazanan, atlattığı saldırılar, turlar
 python3 clash.py gorsel --ac [--paylas]            # turnuva ağacını tarayıcıda aç / paylaşım sürümü
-python3 clash.py donanim d017                      # bir dövüşçünün donanımı ve durumu
+python3 clash.py donanim "Demir Kartal"            # bir dövüşçünün donanımı ve durumu
 python3 clash.py elle t2-m03 d017 --gerekce "..."  # sonucu elle düzelt, sadece sen istersen
 ```
 

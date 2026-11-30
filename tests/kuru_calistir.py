@@ -129,7 +129,7 @@ def main():
     p.add_argument("--tohum", type=int, default=7)
     p.add_argument("--red", action="store_true", help="reddedilmiş bir cevapla başla (final olur)")
     p.add_argument("--sessiz", action="store_true", help="sadece özet ve sonucu göster")
-    p.add_argument("--acma", action="store_true", help="tarayıcıyı açma")
+    p.add_argument("--ac", action="store_true", help="turnuva sayfasını tarayıcıda aç")
     p.add_argument("--canli", type=float, default=0, metavar="SN",
                    help="her adımdan sonra SN saniye bekle, sayfayı baştan açıp canlı izle (ör. 1.5)")
     args = p.parse_args()
@@ -156,7 +156,7 @@ def main():
         durum["demo"] = True
         clash.durumu_kaydet(durum)
         calistir("maclar", goster=goster)
-        if args.canli and not args.acma:
+        if args.canli and args.ac:
             calistir("gorsel", "--ac")
 
         cagrilar = 0
@@ -192,7 +192,7 @@ def main():
         calistir("sampiyon")
         if goster:
             calistir("tablo")
-        calistir("gorsel", *([] if (args.acma or args.canli) else ["--ac"]))
+        calistir("gorsel", *(["--ac"] if (args.ac and not args.canli) else []))
         print(f"\nbütün dosyalar: {tmp}/.clash")
     finally:
         os.chdir(eski)

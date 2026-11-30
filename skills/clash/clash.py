@@ -130,6 +130,66 @@ def dagit(n, tohum, veri):
     return kartlar
 
 
+SIFATLAR = ("Demir", "Çelik", "Kara", "Ak", "Kızıl", "Gök", "Sessiz", "Deli",
+            "Yaman", "Çevik", "Bilge", "Kurnaz", "Yıldız", "Fırtına", "Gece", "Ateş")
+HAYVANLAR = ("Kartal", "Kurt", "Aslan", "Şahin", "Pars", "Boğa", "Tilki", "Doğan")
+
+
+def dovuscu_adlari(kimlikler, tohum):
+    """Her dövüşçüye akılda kalan, benzersiz bir ad verir (16 x 8 = 128 ad)."""
+    adlar = [f"{s} {h}" for s in SIFATLAR for h in HAYVANLAR]
+    if len(kimlikler) > len(adlar):
+        raise ClashHatasi(f"en fazla {len(adlar)} dövüşçüye ad verilebilir")
+    random.Random(f"clash-ad:{tohum}").shuffle(adlar)
+    return dict(zip(kimlikler, adlar))
+
+
+def ad(durum, d):
+    """Kullanıcıya gösterilen ad; ad yoksa (eski koşular) kimliğin kendisi."""
+    return (durum.get("adlar") or {}).get(d, d)
+
+
+KALIN, INCE, YUVARLAK = set("aıou"), set("eiöü"), set("ouöü")
+SERT = set("çfhkpsşt")
+
+
+def ek_uydur(isim, ek):
+    """Bir ismin arkasına gelen hâl ekini Türkçe ünlü ve ünsüz uyumuna göre düzeltir."""
+    unluler = [c for c in isim.lower() if c in KALIN | INCE]
+    son = unluler[-1] if unluler else "e"
+    kalin, yuvarlak = son in KALIN, son in YUVARLAK
+    unluyle_biter = isim[-1].lower() in KALIN | INCE
+    dort = ("u" if yuvarlak else "ı") if kalin else ("ü" if yuvarlak else "i")
+    iki = "a" if kalin else "e"
+    d = "t" if isim[-1].lower() in SERT else "d"
+    govde = ek.lower().lstrip("ny")
+    if govde in ("in", "ın", "un", "ün"):
+        return ("n" if unluyle_biter else "") + dort + "n"
+    if govde in ("i", "ı", "u", "ü"):
+        return ("y" if unluyle_biter else "") + dort
+    if govde in ("e", "a"):
+        return ("y" if unluyle_biter else "") + iki
+    if govde in ("de", "da", "te", "ta"):
+        return d + iki
+    if govde in ("den", "dan", "ten", "tan"):
+        return d + iki + "n"
+    if govde in ("le", "la"):
+        return ("y" if unluyle_biter else "") + "l" + iki
+    return ek
+
+
+def adlari_yerlestir(durum, metin):
+    """Hakem metinlerindeki d003 gibi kimlikleri adlarla değiştirir, ekleri de uydurur."""
+    if not metin:
+        return metin
+
+    def degistir(m):
+        isim = ad(durum, m.group(1))
+        return isim + ("'" + ek_uydur(isim, m.group(2)) if m.group(2) else "")
+
+    return re.sub(r"\b(d\d{3,})\b(?:['’](\w+))?", degistir, str(metin))
+
+
 def dovuscu_kimlikleri(n):
     genislik = max(3, len(str(n)))
     return [f"d{i:0{genislik}d}" for i in range(1, n + 1)]
@@ -471,7 +531,7 @@ def brif_olustur(durum, is_, sablonlar, gorev, veri):
                     "için okuyabilirsin. Kopyalama: senin cevabın onu geçmek zorunda.")
         else:
             sablon = sablon.replace("<<red_notu>>\n\n", "")
-        return doldur(sablon, dict(taban, **donanim_degerleri(durum, d, veri), dovuscu=d,
+        return doldur(sablon, dict(taban, **donanim_degerleri(durum, d, veri), dovuscu=d, dovuscu_ad=ad(durum, d),
                                    kadro=len(durum["donanimlar"]), red_notu=not_,
                                    cikti=kosu_yolu(durum, is_["ciktilar"][0])))
     if asama == "final":
@@ -484,7 +544,7 @@ def brif_olustur(durum, is_, sablonlar, gorev, veri):
     if asama == "karar":
         a, b = m["a"], m["b"]
         return doldur(sablonlar["hakem"], dict(
-            taban, mac=mid, tur=no, a=a, b=b,
+            taban, mac=mid, tur=no, a=a, b=b, a_ad=ad(durum, a), b_ad=ad(durum, b),
             a_cevap=kosu_yolu(durum, yol_yeni(no, mid, a)),
             a_saldiri=kosu_yolu(durum, yol_saldiri(no, mid, b)),
             a_karsilik=kosu_yolu(durum, yol_karsilik(no, mid, a)),
@@ -495,6 +555,7 @@ def brif_olustur(durum, is_, sablonlar, gorev, veri):
     d = is_["dovuscu"]
     rakip = rakibi(m, d)
     degerler = dict(taban, **donanim_degerleri(durum, d, veri), dovuscu=d, rakip=rakip, mac=mid, tur=no,
+                    dovuscu_ad=ad(durum, d), rakip_ad=ad(durum, rakip),
                     kendi_cevap=kosu_yolu(durum, durum["guncel"][d]))
     if asama == "saldiri":
         degerler.update(rakip_cevap=kosu_yolu(durum, durum["guncel"][rakip]),
@@ -821,6 +882,7 @@ def k_kur(args):
         "dalga": args.dalga,
         "red_var": reddedilen is not None,
         "donanimlar": donanimlar,
+        "adlar": dovuscu_adlari(kimlikler, tohum),
         "guncel": {d: yol_cevap(d) for d in kimlikler},
         "elenenler": {},
         "turlar": [],
@@ -918,14 +980,14 @@ def k_maclar(args):
     print(f"{tur['numara']}. tur" + (" (kapandı)" if tur.get("kapandi") else ""))
     for m in tur["maclar"]:
         if m["b"] is None:
-            print(f"  {m['id']}  {m['a']}  bay")
+            print(f"  {m['id']}  {ad(durum, m['a'])}  bay")
             continue
         durum_metni = "açık"
         if m["kazanan"]:
-            durum_metni = f"kazanan {m['kazanan']} ({m['kaynak']})"
+            durum_metni = f"kazanan {ad(durum, m['kazanan'])} ({m['kaynak']})"
             if m.get("toplamlar"):
                 durum_metni += f" {bicim(m['toplamlar'][m['a']])}-{bicim(m['toplamlar'][m['b']])}"
-        print(f"  {m['id']}  {m['a']} - {m['b']}  {durum_metni}")
+        print(f"  {m['id']}  {ad(durum, m['a'])} - {ad(durum, m['b'])}  {durum_metni}")
 
 
 def k_say(args):
@@ -958,7 +1020,7 @@ def k_ilerle(args):
     durumu_kaydet(durum)
     toplam = len(durum["donanimlar"])
     if durum.get("sampiyon"):
-        print(f"{tur_no}. tur kapandı: {toplam} dövüşçüden ayakta kalan son kişi {durum['sampiyon']}")
+        print(f"{tur_no}. tur kapandı: {toplam} dövüşçüden ayakta kalan son dövüşçü {ad(durum, durum['sampiyon'])}")
     else:
         print(f"{tur_no}. tur kapandı: {toplam} dövüşçüden {len(kazananlar)} tanesi ayakta")
     print(f"sıradaki: {komut('adim')}")
@@ -975,7 +1037,7 @@ def k_elle(args):
         raise ClashHatasi(f"{args.kazanan}, {m['id']} maçında değil ({m['a']} - {m['b']})")
     kaydet(m, args.kazanan, "elle", gerekce=args.gerekce or "elle belirlendi")
     durumu_kaydet(durum)
-    print(f"{m['id']}: {args.kazanan} elle kaydedildi")
+    print(f"{m['id']}: {ad(durum, args.kazanan)} elle kaydedildi")
 
 
 def k_tablo(args):
@@ -996,7 +1058,7 @@ def k_tablo(args):
         print(satir)
     print(f"  ayakta: {toplam} dövüşçüden {len(ayaktakiler(durum))}")
     if durum.get("sampiyon"):
-        print(f"  şampiyon: {durum['sampiyon']}")
+        print(f"  şampiyon: {ad(durum, durum['sampiyon'])}")
     ne, no, neden = siradaki(durum)
     print(f"  sıradaki: {ne}" + (f" ({no}. tur)" if no else "") + f": {neden}")
 
@@ -1009,24 +1071,24 @@ def k_sampiyon(args):
     veri = donanimlari_yukle()
     s = durum["sampiyon"]
     toplam = len(durum["donanimlar"])
-    print(f"şampiyon  {s}")
+    print(f"şampiyon  {ad(durum, s)}")
     print(f"donanım   {donanim_satiri(durum, s, veri)}")
     print(f"cevap     {kosu_yolu(durum, durum['guncel'][s])}")
     print(f"turnuva   {len(durum['turlar'])} tur, {toplam} dövüşçü girdi, 1'i ayakta kaldı")
     for no, m in sampiyon_yolu(durum):
         if m["b"] is None:
-            print(f"  {no}. tur  {m['id']}  bay")
+            print(f"  {no}. tur  bay geçti")
             continue
         rakip = rakibi(m, s)
         skor = ""
         if m.get("toplamlar"):
             skor = f"  {bicim(m['toplamlar'][s])}-{bicim(m['toplamlar'][rakip])}"
-        print(f"  {no}. tur  {m['id']}  {rakip} yenildi{skor}  ({m['kaynak']}"
+        print(f"  {no}. tur  {ad(durum, rakip)} yenildi{skor}  ({m['kaynak']}"
               + (f", {m['kural']}" if m.get("kural") else "") + ")")
         if m.get("gerekce"):
-            print(f"      neden: {m['gerekce']}")
+            print(f"      neden: {adlari_yerlestir(durum, m['gerekce'])}")
         for a in m.get("atlatilan") or []:
-            print(f"      atlattı: {a}")
+            print(f"      atlattı: {adlari_yerlestir(durum, a)}")
     fs = (durum.get("final") or {}).get("sonuc")
     if fs:
         print()
@@ -1048,11 +1110,14 @@ def k_donanim(args):
     durum = durumu_yukle(args.kosu)
     d = args.dovuscu
     if d not in durum["donanimlar"]:
-        raise ClashHatasi(f"{d} diye bir dövüşçü yok")
+        eslesen = [k for k in durum["donanimlar"] if ad(durum, k).lower() == d.lower()]
+        if not eslesen:
+            raise ClashHatasi(f"{d} diye bir dövüşçü yok")
+        d = eslesen[0]
     veri = donanimlari_yukle()
-    print(f"{d}: {donanim_satiri(durum, d, veri)}")
+    print(f"{ad(durum, d)}: {donanim_satiri(durum, d, veri)}")
     el = durum["elenenler"].get(d)
-    print("  {tur}. turda ({mac}) {yenen} tarafından elendi".format(**el) if el else "  hâlâ ayakta")
+    print(f"  {el['tur']}. turda {ad(durum, el['yenen'])} tarafından elendi" if el else "  hâlâ ayakta")
     print(f"  son cevabı: {kosu_yolu(durum, durum['guncel'][d])}")
 
 
@@ -1082,7 +1147,7 @@ GORSEL_SABLON = r"""<!doctype html>
   .sampiyon { margin:12px 24px; padding:14px 16px; border-radius:10px; background:var(--kazan-bg); border:1px solid var(--kazan); }
   .sampiyon b { color:var(--kazan); }
   .agac { display:flex; gap:28px; padding:12px 24px 32px; overflow-x:auto; align-items:stretch; }
-  .tur { display:flex; flex-direction:column; min-width:190px; }
+  .tur { display:flex; flex-direction:column; min-width:210px; }
   .ic { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:10px; }
   .tur h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--soluk); margin:0 0 4px; }
   .mac { background:var(--kart); border:1px solid var(--cizgi); border-radius:8px; overflow:hidden; cursor:pointer; }
@@ -1119,6 +1184,7 @@ GORSEL_SABLON = r"""<!doctype html>
 const V = __VERI__;
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const AD = (f) => (V.adlar && V.adlar[f]) || f;
 const bicim = (x) => x == null ? "" : (Number.isInteger(x) ? String(x) : x.toFixed(1));
 
 $("#ozet").textContent = `${V.kadro} dövüşçü · ${V.turlar.length} tur · tohum ${V.tohum} · son güncelleme ${V.guncelleme}`;
@@ -1136,7 +1202,7 @@ $("#gorev").textContent = V.gorev;
 
 if (V.sampiyon) {
   const s = $("#sampiyon"); s.hidden = false;
-  const b = el("b", null, `Şampiyon: ${V.sampiyon}`); s.append(b, el("div", "alt", V.donanim[V.sampiyon]));
+  const b = el("b", null, `Şampiyon: ${AD(V.sampiyon)}`); s.append(b, el("div", "alt", V.donanim[V.sampiyon]));
   if (V.final) {
     const f = V.final;
     s.append(el("div", null, f.sampiyon_kazandi
@@ -1149,11 +1215,11 @@ function detay(m, turNo) {
   history.replaceState(null, "", "#" + m.id);
   document.querySelectorAll(".mac").forEach((x) => x.classList.toggle("secili", x.dataset.id === m.id));
   const d = $("#detay"); d.replaceChildren();
-  d.append(el("h3", null, `${turNo}. tur · ${m.id}`));
-  if (!m.b) { d.append(el("div", null, `${m.a} bay geçti.`)); }
+  d.append(el("h3", null, m.b ? `${turNo}. tur · ${AD(m.a)} - ${AD(m.b)}` : `${turNo}. tur`));
+  if (!m.b) { d.append(el("div", null, `${AD(m.a)} bay geçti.`)); }
   for (const f of [m.a, m.b].filter(Boolean)) {
     const p = el("div"); p.style.margin = "8px 0";
-    p.append(el("b", null, f + (m.kazanan === f ? "  ✓ kazandı" : (m.kazanan ? "  ✗ elendi" : ""))));
+    p.append(el("b", null, AD(f) + (m.kazanan === f ? "  ✓ kazandı" : (m.kazanan ? "  ✗ elendi" : ""))));
     p.append(el("div", "alt", V.donanim[f]));
     d.append(p);
   }
@@ -1164,7 +1230,7 @@ function detay(m, turNo) {
     const ul = el("ul"); m.atlatilan.forEach((a) => ul.append(el("li", null, a))); d.append(ul);
   }
   const cevap = V.cevaplar[m.id];
-  if (cevap) { d.append(el("div", "alt", `${m.kazanan} için bu maç sonrasındaki cevap:`), el("pre", null, cevap)); }
+  if (cevap) { d.append(el("div", "alt", `${AD(m.kazanan)} için bu maç sonrasındaki cevap:`), el("pre", null, cevap)); }
 }
 
 V.turlar.forEach((t) => {
@@ -1174,12 +1240,12 @@ V.turlar.forEach((t) => {
   t.maclar.forEach((m) => {
     const k = el("div", "mac"); k.dataset.id = m.id;
     if (!m.b) {
-      const s = el("div", "satir kazanan"); s.append(el("span", null, m.a), el("span", "bay", "bay")); k.append(s);
+      const s = el("div", "satir kazanan"); s.append(el("span", null, AD(m.a)), el("span", "bay", "bay")); k.append(s);
     } else {
       for (const f of [m.a, m.b]) {
         const s = el("div", "satir" + (m.kazanan ? (m.kazanan === f ? " kazanan" : " kaybeden") : ""));
         s.title = V.donanim[f];
-        s.append(el("span", null, f), el("span", "puan", m.toplamlar ? bicim(m.toplamlar[f]) : ""));
+        s.append(el("span", null, AD(f)), el("span", "puan", m.toplamlar ? bicim(m.toplamlar[f]) : ""));
         k.append(s);
       }
     }
@@ -1193,7 +1259,7 @@ V.turlar.forEach((t) => t.maclar.forEach((m) => { if (m.id === secili) detay(m, 
 if (V.sampiyon) {
   const kol = el("div", "tur"); kol.append(el("h2", null, "Şampiyon"));
   const ic = el("div", "ic"); kol.append(ic);
-  const k = el("div", "mac"); const s = el("div", "satir kazanan"); s.append(el("span", null, "🏆 " + V.sampiyon)); k.append(s);
+  const k = el("div", "mac"); const s = el("div", "satir kazanan"); s.append(el("span", null, "🏆 " + AD(V.sampiyon))); k.append(s);
   ic.append(k); $("#agac").append(kol);
 }
 </script>
@@ -1231,7 +1297,10 @@ def gorsel_yaz(durum):
         "kosu": durum["kosu"], "tohum": durum["tohum"], "kadro": len(durum["donanimlar"]),
         "gorev": (metin_oku(kosu_yolu(durum, "gorev.md")) or "").strip(),
         "donanim": {d: donanim_satiri(durum, d, veri) for d in durum["donanimlar"]},
-        "turlar": durum["turlar"], "sampiyon": durum.get("sampiyon"),
+        "adlar": {d: ad(durum, d) for d in durum["donanimlar"]},
+        "turlar": [dict(t, maclar=[dict(m, gerekce=adlari_yerlestir(durum, m.get("gerekce")),
+                                          atlatilan=[adlari_yerlestir(durum, a) for a in m.get("atlatilan") or []])
+                                   for m in t["maclar"]]) for t in durum["turlar"]], "sampiyon": durum.get("sampiyon"),
         "final": (durum.get("final") or {}).get("sonuc"), "cevaplar": cevaplar,
         "canli": canli_durum(durum), "demo": bool(durum.get("demo")),
         "guncelleme": time.strftime("%H:%M:%S"),

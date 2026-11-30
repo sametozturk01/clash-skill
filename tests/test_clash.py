@@ -245,6 +245,24 @@ class Brifler(GeciciDizinde):
             gorulen.add(brif[brif.index("----- DONANIMIN -----"):])
         self.assertEqual(len(gorulen), 16)
 
+    def test_dovusculerin_benzersiz_adlari_var_ve_briflerde_gorunur(self):
+        durum = self.kur("--sayi", "128", "--tohum", "3")
+        adlar = list(durum["adlar"].values())
+        self.assertEqual(len(set(adlar)), 128)
+        cli("brifler")
+        d = "d001"
+        brif = oku(clash.kosu_yolu(durum, clash.yol_brif(f"acilis-{d}")))
+        self.assertIn(f"Adın: {durum['adlar'][d]}.", brif)
+        self.assertIn(f"HAZIR {durum['adlar'][d]} ", brif)
+        self.assertEqual(clash.adlari_yerlestir(durum, "d001 kazandı"), f"{durum['adlar'][d]} kazandı")
+
+    def test_ek_uyumu(self):
+        durum = {"adlar": {"d001": "Sessiz Kurt", "d002": "Ak Boğa", "d003": "Gece Tilki", "d004": "Demir Şahin"}}
+        metin = "d001'in sloganı, d002'nin satırı, d003'e karşı, d004'ten iyi, d001'i yendi, d002'yi geçti"
+        self.assertEqual(clash.adlari_yerlestir(durum, metin),
+                         "Sessiz Kurt'un sloganı, Ak Boğa'nın satırı, Gece Tilki'ye karşı, "
+                         "Demir Şahin'den iyi, Sessiz Kurt'u yendi, Ak Boğa'yı geçti")
+
     def test_sablonlar_yuklenir(self):
         self.assertEqual(set(clash.sablonlari_yukle()), set(clash.SABLONLAR))
 

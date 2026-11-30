@@ -6,10 +6,13 @@ description: >-
   farklı bir donanımı vardır (bir bakış, bir yöntem, bir öncelik). Sonra eleme
   usulü bir turnuvada karşılaşırlar: her biri rakibinin cevabına saldırır,
   aldığı saldırılara karşılık verip kendi cevabını iyileştirir ve bir hakem
-  maçı sabit bir puan kartıyla puanlar; tek cevap ayakta kalana kadar. Kullanıcı
-  bir cevaptan memnun değilse, cevabın yanlış ya da zayıf olduğunu söylüyorsa,
-  daha iyisini ya da tekrar denemeyi istiyorsa, "clash" diyorsa ya da
-  cevapların yarışmasını istiyorsa kullan.
+  maçı sabit bir puan kartıyla puanlar; tek cevap ayakta kalana kadar.
+  Kullanıcı senin verdiğin bir cevabı beğenmediğini belli ettiği an kullan:
+  "beğenmedim", "olmamış", "olmadı", "yanlış", "saçma", "kötü cevap", "bu
+  zayıf", "işe yaramaz", "tekrar dene", "baştan yap", "daha iyisini yap", "bu
+  ne ya" gibi; İngilizce "bad answer", "that's wrong", "try again", "do
+  better", "not good" gibi. Ayrıca "clash" denince ya da cevapların
+  yarışması istenince kullan. Yeniden denemek yerine bunu kullan.
 argument-hint: "[--sayi N | --hizli | --mini] [--tohum S] <görev>"
 ---
 
@@ -57,10 +60,15 @@ Aynı boyut bayraklarıyla `CLASH tahmin` çalıştır. Turları, alt-ajan çağ
 
 - **Kullanıcı açıkça istediyse** (`/clash` yazdı, "clash" dedi ya da cevapların yarışmasını istedi):
   boyutu tek satırda söyle, örneğin "64 dövüşçü, 6 tur, 379 alt-ajan çağrısı", ve başla.
-- **Skill kendiliğinden tetiklendiyse**, yani kullanıcı memnun değil ("yanlış", "tekrar dene", "bu
-  zayıf") ama clash'ten hiç bahsetmedi: bir şey harcamadan önce bir kez sor. `tahmin` çıktısındaki
-  çağrı sayılarıyla birlikte `--hizli` (16 dövüşçü), tam 64 ya da normal bir yeniden deneme seçeneği
-  sun. Cevabı bekle.
+- **Skill kendiliğinden tetiklendiyse**, yani kullanıcı cevabını beğenmedi ("beğenmedim", "olmamış",
+  "yanlış", "tekrar dene", "bad answer") ama clash'ten hiç bahsetmedi: sormadan, hemen gerçek bir
+  turnuva başlat. Kullanıcı bir boyut söylemediyse `--mini` (8 dövüşçü) kullan. Görev, beğenilmeyen
+  cevabın verildiği istektir; beğenilmeyen cevabın kendisi `.clash/reddedilen.md` olur, böylece
+  sonunda kör final yapılır. Kullanıcıya tek satırla haber ver, örneğin: "Cevabımı beğenmedin; 8
+  dövüşçülük bir clash başlatıyorum (3 tur, 44 alt-ajan çağrısı). Durdurmak için 'dur' de, daha
+  büyüğü için `/clash --hizli` yaz." Sonra beklemeden devam et.
+- Beğenmeme cevabın kendisine değil de başka bir şeye yönelikse (bir araç hatası, kullanıcının
+  kendi kodu, "bu kütüphane berbat" gibi) turnuva başlatma; normal şekilde yardım et.
 
 Her alt-ajan `.clash/` içine bir dosya kaydeder. Varsayılan izin modunda her kayıt bir onay istemi
 demektir; büyük bir koşuda bu yüzlerce eder. Başlamadan önce accept-edits modunu (Shift+Tab) öner.
@@ -126,7 +134,7 @@ Alt-ajan gerektiren her aşama aynı şekilde işler:
   karşılaştırır. Sonra `CLASH say`.
 - `adim` BİTTİ yazdığında 5. adıma geç.
 
-Her `ilerle` sonrasında kullanıcıya tek satır yaz, örneğin "2. tur bitti: 64 dövüşçüden 16'sı ayakta."
+Alt-ajanların tek satırlık yanıtlarını kullanıcıya tek tek aktarma. Her `ilerle` sonrasında kullanıcıya tek satır yaz, örneğin "2. tur bitti: 64 dövüşçüden 16'sı ayakta."
 Başka bir şey değil. Turnuva sürerken eşleşmeleri, saldırıları, kararları ya da cevapları sohbete
 asla yapıştırma.
 
@@ -140,12 +148,14 @@ turnuvanın tamamı 49 dalgadır.
 cevap dosyası budur. Kullanıcıya şunları ver:
 
 1. **Kazanan cevap**, eksiksiz.
+Dövüşçülerden her zaman adlarıyla bahset (örneğin "Demir Kartal"), d001 gibi kimliklerle değil.
+
 2. **Neden kazandı**: `sampiyon` çıktısındaki atlattığı saldırılar, kısa bir liste olarak, ve tek
    satırda donanımı (bakış + yöntem + öncelik).
 3. **Turnuva**: örneğin "6 tur, 64 dövüşçü girdi, 1'i ayakta kaldı."
 4. **Reddedilen cevaba karşı**, varsa: final puanları, dürüstçe. Reddedilen cevap daha yüksek puan
    aldıysa bunu açıkça söyle ve ikisini de göster.
-5. Tam kaydın nerede olduğu: koşu klasörü. `CLASH gorsel --ac` çalıştır; turnuva ağacını tarayıcıda açar, sayfanın yolunu da kullanıcıya ver. Kullanıcı sonucu paylaşmak isterse `CLASH gorsel --paylas` çalıştır ve ürettiği `turnuva-paylas.html` dosyasını Artifact olarak yayınla; sayfada görev metni ve cevaplar olduğunu, linkin yayınlandığı andaki durumu gösterdiğini söyle.
+5. Tam kaydın nerede olduğu: koşu klasörü. Tarayıcıyı kendiliğinden açma; kullanıcı turnuva ağacını görmek isterse `CLASH gorsel --ac` çalıştır. Kullanıcı sonucu paylaşmak isterse `CLASH gorsel --paylas` çalıştır ve ürettiği `turnuva-paylas.html` dosyasını Artifact olarak yayınla; sayfada görev metni ve cevaplar olduğunu, linkin yayınlandığı andaki durumu gösterdiğini söyle.
 
 Cevap kullanıcının projesindeki dosyaları değiştiriyorsa uygulama. Uygulamak mı yoksa önce
 düzenlemek mi istediğini sor.
@@ -176,7 +186,7 @@ gördüğün, her alt-ajanın okuduğunun ta kendisidir. Tek bir ajan için brif
 
 <!-- brif:dovuscu -->
 ```text
-Sen bir clash turnuvasındaki <<kadro>> dövüşçüden birisin: <<dovuscu>>. Her dövüşçü aşağıdaki görevi karakteri karakterine aynı şekilde aldı. Seni farklı kılan tek şey donanımın: nasıl düşüneceğini, nasıl çalışacağını ve neyi öne çıkaracağını söyleyen üç talimat. Cevabını teslim ettikten sonra rakip dövüşçüler ona saldıracak ve bir hakem onu maç maç puanlayacak; tek bir cevap ayakta kalana kadar.
+Sen bir clash turnuvasındaki <<kadro>> dövüşçüden birisin. Adın: <<dovuscu_ad>>. Her dövüşçü aşağıdaki görevi karakteri karakterine aynı şekilde aldı. Seni farklı kılan tek şey donanımın: nasıl düşüneceğini, nasıl çalışacağını ve neyi öne çıkaracağını söyleyen üç talimat. Cevabını teslim ettikten sonra rakip dövüşçüler ona saldıracak ve bir hakem onu maç maç puanlayacak; tek bir cevap ayakta kalana kadar.
 
 ----- GÖREV (her dövüşçü için aynı) -----
 <<gorev>>
@@ -201,7 +211,7 @@ Temel kurallar:
 Cevabını <<cikti>> dosyasına yaz. Cevap, soran kişi içindir: sadece bitmiş cevap; taslak yok, çalışma notu yok, clash'ten, donanımından ya da dövüşçü numarandan hiç bahsetme. Hakemler kör puanlar.
 
 Dosya kaydedilince tam olarak tek satırla yanıt ver:
-HAZIR <<dovuscu>> <cevabının kelime sayısı>
+HAZIR <<dovuscu_ad>> <cevabının kelime sayısı>
 ```
 <!-- /brif:dovuscu -->
 
@@ -209,7 +219,7 @@ HAZIR <<dovuscu>> <cevabının kelime sayısı>
 
 <!-- brif:saldiran -->
 ```text
-Sen bir clash turnuvasının <<tur>>. turunda, <<mac>> maçında <<rakip>> ile karşılaşan <<dovuscu>> dövüşçüsüsün. Bu maçtan sadece biriniz çıkacak. Bu adımda: rakibinin cevabına saldır.
+Sen bir clash turnuvasının <<tur>>. turundasın. Adın: <<dovuscu_ad>>. Rakibin: <<rakip_ad>>. Bu maçtan sadece biriniz çıkacak. Bu adımda: rakibinin cevabına saldır.
 
 ----- GÖREV (her dövüşçü için aynı) -----
 <<gorev>>
@@ -246,7 +256,7 @@ Neden: <neyin yanlış olduğu; onu bozan vaka ya da kaçırdığı gereksinimle
 Dürüstçe hiçbir şey bulamazsan SALDIRI YOK yaz ve neyi kontrol ettiğini tek satırda söyle.
 
 Dosya kaydedilince tam olarak tek satırla yanıt ver:
-VURDU <<rakip>> <saldırı sayısı> (<KO saldırı sayısı> ko)
+VURDU <<rakip_ad>> <saldırı sayısı> (<KO saldırı sayısı> ko)
 ```
 <!-- /brif:saldiran -->
 
@@ -254,7 +264,7 @@ VURDU <<rakip>> <saldırı sayısı> (<KO saldırı sayısı> ko)
 
 <!-- brif:karsilik -->
 ```text
-Sen bir clash turnuvasının <<tur>>. turunda, <<mac>> maçındaki <<dovuscu>> dövüşçüsüsün. Rakibin <<rakip>> cevabına saldırdı. Bu adımda: her saldırıya karşılık ver, sonra iyileştirilmiş bir cevap teslim et. Bir hakem senin yeni cevabını rakibinkiyle karşılaştıracak ve her birinizin saldırılarla nasıl başa çıktığı da sayılacak.
+Sen bir clash turnuvasının <<tur>>. turundasın. Adın: <<dovuscu_ad>>. Rakibin <<rakip_ad>> cevabına saldırdı. Bu adımda: her saldırıya karşılık ver, sonra iyileştirilmiş bir cevap teslim et. Bir hakem senin yeni cevabını rakibinkiyle karşılaştıracak ve her birinizin saldırılarla nasıl başa çıktığı da sayılacak.
 
 ----- GÖREV (her dövüşçü için aynı) -----
 <<gorev>>
@@ -282,7 +292,7 @@ SALDIRI 1: KABUL|İTİRAZ. <bir ile üç satır>
 İyileştirilmiş cevabı <<yeni_cikti>> dosyasına yaz.
 
 İki dosya da kaydedilince tam olarak tek satırla yanıt ver:
-KARŞILADI <<dovuscu>> kabul <n> itiraz <n>
+KARŞILADI <<dovuscu_ad>> kabul <n> itiraz <n>
 ```
 <!-- /brif:karsilik -->
 
@@ -298,12 +308,12 @@ Bir clash turnuvasının <<tur>>. turundaki <<mac>> maçının hakemisin. Aynı 
 
 Önce puan kartını oku: <<puan_karti>>
 
-Dövüşçü <<a>>
+Dövüşçü <<a_ad>> (kimlik: <<a>>)
 - iyileştirilmiş cevabı: <<a_cevap>>
 - aldığı saldırılar: <<a_saldiri>>
 - karşılığı: <<a_karsilik>>
 
-Dövüşçü <<b>>
+Dövüşçü <<b_ad>> (kimlik: <<b>>)
 - iyileştirilmiş cevabı: <<b_cevap>>
 - aldığı saldırılar: <<b_saldiri>>
 - karşılığı: <<b_karsilik>>
@@ -316,6 +326,8 @@ Nasıl hakemlik yapılır:
 5. Ağırlıklı toplamı yüksek olan kazanır (ağırlıklar puan kartında). KO'lu bir cevap KO'suz bir cevabı asla yenemez. Tam eşitlikte açık saldırısı az olan, sonra doğruluğu yüksek olan kazanır.
 6. Cevabın kendisi hakkında söylediğini değil, işi puanla. Uzun olan daha iyi değildir. İki dövüşçünün nasıl çalıştığı sana söylenmedi ve tahmin etmemelisin.
 7. Karar dosyası dışında hiçbir dosyaya dokunma. Görev kodsa ve bir şeyi çalıştırmak bir saldırıyı netleştirecekse, bunu sadece <<kosu_dizini>>/karalama/hakem-<<mac>>/ içinde yap, asla kişinin projesinde değil.
+
+Gerekçede ve listelerde dövüşçülerden adlarıyla bahset; JSON anahtarlarında ve "kazanan" alanında kimlikleri kullan.
 
 <<cikti>> dosyasına sadece şu JSON'u yaz, başka hiçbir şey yazma:
 {
@@ -331,7 +343,7 @@ Nasıl hakemlik yapılır:
 }
 
 Dosya kaydedilince tam olarak tek satırla yanıt ver:
-KARAR <kazanan kimliği> <kazananın toplamı>-<kaybedenin toplamı>
+KARAR <kazananın adı> <kazananın toplamı>-<kaybedenin toplamı>
 ```
 <!-- /brif:hakem -->
 
