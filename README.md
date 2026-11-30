@@ -184,35 +184,59 @@ python3 -m unittest discover -s tests -v
 
 ## İnce ayrıntılar
 
+**Turnuva, skill'i kuran kişinin kendi Claude Code'unda çalışır.** Biri Clash'i kurup bir cevabı
+beğenmediğinde dövüşçüler, hakemler, her şey onun bilgisayarında, onun Claude hesabıyla ve onun
+token'larıyla çalışır. Bizim bir sunucumuz yok, kimsenin sorusu ya da cevabı bize gelmez. Bu yüzden
+Clash sadece Claude Code'da çalışır; claude.ai sohbetinde, telefon uygulamasında ya da bir şirketin
+müşteri sohbet botunda çalışmaz.
+
+**Beğenmediğini söylediğinde sormadan başlar, ama küçük başlar.** Kendiliğinden başlayan turnuva her
+zaman `--mini`dir (8 dövüşçü, 44 çağrı). 16 ya da 64 dövüşçülük büyük turnuva sadece sen açıkça
+istersen (`/clash --hizli`, `/clash --sayi 64`) başlar. Durdurmak için "dur" demen yeter. Şikâyetin
+Claude'un cevabına değil de başka bir şeye ise (bozuk bir kütüphane, kendi kodun) turnuva başlamaz.
+
 **"64 Claude" kullandığın modelin 64 alt-ajanı demek.** 64 farklı model değil. Onları farklı yapan
 donanım. Dağıtıcı, kimsenin aynı donanımı almamasını ve her bakışın, yöntemin ve önceliğin
 olabildiğince eşit dağıtılmasını garanti eder.
 
-**Bir dövüşçü, donanımı artı cevap dosyasıdır.** Alt-ajanlar çağrılar arasında hiçbir şey hatırlamaz.
-d017 3. turda saldırdığında bu, d017'nin donanımı ve son cevabı verilmiş yepyeni bir alt-ajandır.
+**Her dövüşçünün bir adı var.** Sessiz Kurt, Ak Boğa, Kurnaz Tilki gibi. Turnuva boyunca ve sonuçta
+dövüşçüler adlarıyla anılır; hakem gerekçeleri de adlarla, Türkçe eklere uygun yazılır. Dövüşçü,
+donanımı artı son cevap dosyasıdır: alt-ajanlar çağrılar arasında hiçbir şey hatırlamaz, Sessiz Kurt
+3. turda saldırdığında bu, onun donanımı ve son cevabı verilmiş yepyeni bir alt-ajandır.
 
 **"En iyi cevap", her maçtan sağ çıkan cevap demek.** Hakemler de Claude ve bu repoda okuyup
 değiştirebileceğin yazılı bir puan kartıyla puanlıyorlar. Elindeki, bu turnuvanın bulduğu en güçlü
 cevap; doğru olduğunun ispatı değil. Atlattığı saldırıları bu yüzden gösteriyor, reddettiğin cevap
-daha yüksek puan alırsa bunu bu yüzden açıkça söylüyor.
+finalde daha yüksek puan alırsa bunu bu yüzden açıkça söylüyor.
+
+**Cevaplar görevin istediği uzunlukta gelir.** Dövüşçülere "cevabını savunan açıklama bölümleri
+ekleme" denir, hakem de dolguyu puan kırarak cezalandırır. İki satırlık slogan istersen iki satır
+alırsın, sayfalık bir rapor değil.
+
+**Token harcar, hem de epey.** Gerçek ölçüm: her alt-ajan çağrısı 35 ile 45 bin token arası harcıyor,
+bunun çoğu her alt-ajanın kendi başlangıç bağlamı. 8 dövüşçülük `--mini` yaklaşık 1,5 milyon, 64
+dövüşçülük tam turnuva yaklaşık 15 milyon token demek. Görev büyüdükçe artar.
 
 **64 alt-ajan aynı anda çalışmaz.** Claude Code varsayılan olarak en fazla 10 aracı birlikte
 çalıştırır (`CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`). Bu yüzden clash 10'luk dalgalarla ilerler:
-açılış 7 dalga, 64 dövüşçülük turnuvanın tamamı 49 dalga, ve biraz sürer. Sınırı yükseltirsen
-`--dalga` ile eşle.
+`--mini` birkaç dakika, 64 dövüşçülük turnuva 49 dalga sürer. Sınırı yükseltirsen `--dalga` ile eşle.
 
 **Dosya düzenlemeye izin vermezsen onay istemleri gelir.** Her alt-ajan `.clash/` içine dosya yazar
 ve varsayılan izin modunda bu, dosya başına bir onay demek. Accept-edits modunda çalıştır
 (Shift+Tab).
 
-**Alt-ajanlar sohbetini göremez.** Skill kendi başına anlaşılır bir görev dosyası yazar ve 64 ajanın
-bildiği tek şey odur. Bir gereksinim o dosyaya girmediyse 64'ü de kaçırır. Kontrol etmek istersen
-`.clash/<koşu>/gorev.md`.
+**Sonuç sohbette gelir, tarayıcı açılmaz.** Turnuva ağacını görmek istersen "turnuvayı göster" de;
+o zaman sayfa açılır.
+
+**Alt-ajanlar sohbetini göremez.** Skill kendi başına anlaşılır bir görev dosyası yazar ve bütün
+dövüşçülerin bildiği tek şey odur. Bir gereksinim o dosyaya girmediyse hepsi kaçırır. Kontrol etmek
+istersen `.clash/<koşu>/gorev.md`.
 
 **Projeni asla düzenlemez.** Kod değişiklikleri kazanan cevabın içinde diff ya da tam dosya olarak
 gelir. Uygulamak senin kararın, skill sana sorar.
 
-**Aynı tohum, aynı donanımlar ve aynı eşleşmeler.** Aynı cevaplar değil: model deterministik değil.
+**Aynı tohum, aynı donanımlar, aynı adlar ve aynı eşleşmeler.** Aynı cevaplar değil: model
+deterministik değil.
 
 **Kötü bir görevi düzeltmez.** Belirsiz görev girerse 64 farklı tonda belirsizlik çıkar.
 
