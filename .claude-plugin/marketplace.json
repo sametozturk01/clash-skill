@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "clash-skill",
+  "description": "Claude Code için Clash skill'i",
+  "owner": {
+    "name": "Samet Öztürk",
+    "url": "https://github.com/sametozturk01"
+  },
+  "plugins": [
+    {
+      "name": "clash-skill",
+      "description": "Tek bir görevi, her biri farklı bir donanıma sahip çok sayıda alt-ajana verir ve onları tek cevap ayakta kalana kadar saldırı, karşılık ve hakem kararlarından oluşan bir eleme turnuvasında yarıştırır.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/sametozturk01/clash-skill"
+    }
+  ]
+}

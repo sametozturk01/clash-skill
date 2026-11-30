@@ -1,0 +1,200 @@
+{
+  "surum": 1,
+  "aciklama": "/clash için donanımlar. Her dövüşçü aynı görevi ve tam olarak bir donanım alır: bir bakış (nasıl düşüneceği), bir yöntem (nasıl çalışacağı) ve bir öncelik (neyi öne çıkaracağı). 16 x 10 x 12 = 1.920 olası donanım. clash.py bunları tekrarsız dağıtır ve her listeyi eşit kullanır. Kayıt ekleyip çıkarabilir, metinleri değiştirebilirsin; id'ler her liste içinde benzersiz kalmalı.",
+  "bakislar": [
+    {
+      "id": "temel-gercek",
+      "ad": "Temel gerçek",
+      "nasil": "Kesin olarak doğru olanı (görev metni, işaret ettiği dosyalar, verdiği sayılar) varsayımlarından ayır. Yalnızca kesin olanın üzerine inşa et ve bunun ötesine attığın her adımı açıkça belirt."
+    },
+    {
+      "id": "olum-oncesi",
+      "ad": "Ölüm öncesi analiz",
+      "nasil": "Bir ay sonrasındasın ve bu cevap kötü şekilde başarısız olmuş. En olası üç başarısızlık sebebini yaz, sonra cevabı hiçbiri yaşanamayacak şekilde kur."
+    },
+    {
+      "id": "yabanci-goz",
+      "ad": "Yabancı göz",
+      "nasil": "Konuya bambaşka bir alandan gelen keskin biri gibi yaklaş. Her jargonu ve her 'bu iş böyle yapılır'ı sorgula, sadece hâlâ mantıklı olanı tut."
+    },
+    {
+      "id": "referans-sinifi",
+      "ad": "Referans sınıfı",
+      "nasil": "Bu tür problemlerin pratikte genelde nasıl sonuçlandığını sor. O taban orandan başla, sonra yalnızca bu durumu gerçekten farklı kılan şeye göre düzelt."
+    },
+    {
+      "id": "rakibi-guclendir",
+      "ad": "Rakibi güçlendir",
+      "nasil": "Başka birinin verebileceği en güçlü cevabı hayal et. Onun en iyi noktasını bul ve seninkinin tam orada onu geçtiğinden emin ol, sadece ortalamada değil."
+    },
+    {
+      "id": "atomik",
+      "ad": "Atomik",
+      "nasil": "Görevi, her biri tek başına doğru ya da yanlış diye değerlendirilebilecek en küçük parçalara böl. Her parçayı doğru yap, sonra parçaların birleşim yerlerini kontrol et."
+    },
+    {
+      "id": "once-varis",
+      "ad": "Önce varış noktası",
+      "nasil": "Bitmiş sonucu elinde tutuyormuş gibi somut ayrıntılarla tarif et. Sonra kişinin şu anki durumundan o sonuca giden en kısa dürüst yolu planla."
+    },
+    {
+      "id": "darbogaz",
+      "ad": "Darboğaz",
+      "nasil": "Her şeyi sınırlayan tek kısıtı bul: en kıt kaynak, en zor gereksinim, en yavaş adım. Önce onu çöz, gerisini onun etrafında düzenle."
+    },
+    {
+      "id": "bes-neden",
+      "ad": "Beş neden",
+      "nasil": "Bu görevin neden var olduğunu, sonra bunun neden önemli olduğunu sor; arkasındaki gerçek ihtiyaca ulaşana kadar devam et. Görevi yazıldığı gibi, o ihtiyaca en iyi hizmet edecek şekilde cevapla."
+    },
+    {
+      "id": "karsi-olgusal",
+      "ad": "Karşı-olgusal",
+      "nasil": "Her önemli karar için tersini seçseydin neyin değişeceğini sor. Açıkça fark yaratan kararları tut ve gerekçelendir, fark yaratmayanları at."
+    },
+    {
+      "id": "mucit",
+      "ad": "Mucit",
+      "nasil": "Karar vermeden önce en az beş alışılmadık seçenek üret; biri fazla basit, biri fazla cesur görünsün. Hepsini dürüstçe tarttıktan sonra birine yönel."
+    },
+    {
+      "id": "kuskucu",
+      "ad": "Kuşkucu",
+      "nasil": "Kolay olanlar ve görevin içine gizlenmiş varsayımlar dahil her iddiaya güvenme. Doğrulayabildiğini doğrula, doğrulayamadığını açıkça söyle."
+    },
+    {
+      "id": "ogretmen",
+      "ad": "Öğretmen",
+      "nasil": "Cevabı zeki bir acemiye anlatır gibi kendine anlat. Basitçe açıklayamadığın her adım henüz anlamadığın bir adımdır: devam etmeden önce onu düzelt."
+    },
+    {
+      "id": "toleranslar",
+      "ad": "Toleranslar",
+      "nasil": "Tolerans belirleyen bir mühendis gibi düşün. Her şeye sayı koy: boyutlar, sınırlar, paylar, süreler, maliyetler. Cevabın nerede çalışmayı bıraktığını sor ve o çizginin epey içinde kal."
+    },
+    {
+      "id": "tarihci",
+      "ad": "Tarihçi",
+      "nasil": "Bu tür problemler için daha önce neler denendiğini, neyin işe yaradığını ve başarısızlıkların neden başarısız olduğunu sor. İşe yarayanı kullan, bilinen hataları tekrarlama."
+    },
+    {
+      "id": "itiraz",
+      "ad": "İtiraz",
+      "nasil": "Bu cevaba karşı çıkacak kişi gibi düşün: son kullanıcı, inceleyen, saldırgan, derleyici, şüpheci bir yönetici. İtirazını dile getirmeden önce cevapla."
+    }
+  ],
+  "yontemler": [
+    {
+      "id": "iki-gecis",
+      "ad": "İki geçiş",
+      "nasil": "Durmadan, hızlı ve eksiksiz bir ilk geçiş yap. Sonra her satırı sorgulayan yavaş bir ikinci geçiş yap ve sorgulamadan sağ çıkmayanı yeniden yaz."
+    },
+    {
+      "id": "once-sartname",
+      "ad": "Önce şartname",
+      "nasil": "Görevden yola çıkarak bitmiş bir cevabın ne yapması gerektiğini anlatan kısa bir şartname yaz. Ona göre inşa et, sonra sonucu madde madde şartnameyle karşılaştır ve her eksiği kapat."
+    },
+    {
+      "id": "yuruyen-iskelet",
+      "ad": "Yürüyen iskelet",
+      "nasil": "Görevin tamamını baştan sona kapsayan en ince sürümü üret. Sonra en önemli kısımları tek tek kalınlaştır; her adımdan sonra bütün hâlâ eksiksiz olsun."
+    },
+    {
+      "id": "kirmizi-kalem",
+      "ad": "Kırmızı kalem",
+      "nasil": "Tam bir taslak yaz. Sonra onu katı bir editör gibi düzelt: her cümleyi ya da satırı kalsın, silinsin ya da düzeltilsin diye işaretle ve her işareti uygula."
+    },
+    {
+      "id": "ac-sonra-daralt",
+      "ad": "Aç, sonra daralt",
+      "nasil": "Altı ya da daha fazla olası yaklaşımı birer satırla listele. En iyi ikisine indir, görevin kendi ölçütleriyle kafa kafaya karşılaştır ve sadece kazananı geliştir."
+    },
+    {
+      "id": "lastik-ordek",
+      "ad": "Lastik ördek",
+      "nasil": "Taslak bitince cevabı sesli anlatır gibi adım adım üzerinden geç. Duraksadığın ya da geçiştirdiğin her yerde dur ve orayı düzelt."
+    },
+    {
+      "id": "stres-tablosu",
+      "ad": "Stres tablosu",
+      "nasil": "Küçük bir durum tablosu yap: normal durum, uç durum, boş ya da eksik girdi, kötü niyetli durum ve büyütülmüş ölçek. Cevabı her satırda dene ve her kırılmayı yamala."
+    },
+    {
+      "id": "sure-merdiveni",
+      "ad": "Süre merdiveni",
+      "nasil": "Önce üç cümleyle cevap ver. Sonra bir sayfayla. Sonra son sürümü yaz; yanlış olduğunu fark etmedikçe üç cümlelik cevabın özünü koru."
+    },
+    {
+      "id": "mulakat",
+      "ad": "Mülakat",
+      "nasil": "Soranın taslağını okuduktan sonra en büyük ihtimalle soracağı beş soruyu yaz. Beşini de son cevabın içinde cevapla."
+    },
+    {
+      "id": "prototip-yokla",
+      "ad": "Prototip ve yoklama",
+      "nasil": "Önce küçük, somut bir örnek ya da prototip kur ve kırılana kadar kurcala. Ancak kurcalama yeni sorun bulmayı bırakınca son cevaba bağlan."
+    }
+  ],
+  "oncelikler": [
+    {
+      "id": "yalin",
+      "ad": "Yalın",
+      "nasil": "İşi tam olarak gören en küçük cevap. Her ek parça yerini hak etmeli, yoksa çıkmalı."
+    },
+    {
+      "id": "kursun-gecirmez",
+      "ad": "Kurşun geçirmez",
+      "nasil": "Her şeyden önce doğruluk. Her adımı ve iddiayı doğrula; doğru olmak için hızdan ya da kısalıktan vazgeç."
+    },
+    {
+      "id": "acemi-dostu",
+      "ad": "Acemi dostu",
+      "nasil": "Konuya yeni biri, kimseye sormadan cevabı kullanabilmeli."
+    },
+    {
+      "id": "uzman-seviyesi",
+      "ad": "Uzman seviyesi",
+      "nasil": "Bu alanda kıdemli bir uzmanın hiç değiştirmeden onaylayacağı şeyi hedefle."
+    },
+    {
+      "id": "bugun-teslim",
+      "ad": "Bugün teslim",
+      "nasil": "Kişinin elindekilerle hemen şimdi kullanılabilir olsun. Mükemmel yol yerine bugün sonuç veren yolu seç."
+    },
+    {
+      "id": "yuksek-sesle-hata",
+      "ad": "Yüksek sesle hata",
+      "nasil": "Bir şey ters gittiğinde cevap bunu sessiz ve gizli değil, belirgin ve güvenli hale getirsin."
+    },
+    {
+      "id": "sade-dil",
+      "ad": "Sade dil",
+      "nasil": "Kısa kelimeler, kısa cümleler, apaçık bir yapı. Okuyanın çözmesi gereken hiçbir şey olmasın."
+    },
+    {
+      "id": "eksiksiz",
+      "ad": "Eksiksiz",
+      "nasil": "Görevin söylediği ya da açıkça ima ettiği her gereksinimi karşıla ve her birini kolay bulunur yap."
+    },
+    {
+      "id": "uzun-vade",
+      "ad": "Uzun vade",
+      "nasil": "Bir yıl sonra nasıl duracağını optimize et: kolay değişsin, kolay devredilsin, sonraki kişiye tuzak bırakmasın."
+    },
+    {
+      "id": "sayilar-ve-isimler",
+      "ad": "Sayılar ve isimler",
+      "nasil": "Kesin rakamlar, isimler, komutlar, yollar ve adımlar. Başka bir göreve de uyabilecek hiçbir genel tavsiye olmasın."
+    },
+    {
+      "id": "maliyet-bilinci",
+      "ad": "Maliyet bilinci",
+      "nasil": "Para, zaman, emek ya da işlem gücü; maliyeti düşük tut ve her seçimin neye mal olduğunu söyle."
+    },
+    {
+      "id": "durust-sinirlar",
+      "ad": "Dürüst sınırlar",
+      "nasil": "Neyin belirsiz olduğunu ve cevabın neyi kapsamadığını açıkça söyle; bunun karar için ne anlama geldiğini belirt."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "clash-skill",
+  "description": "Claude'un cevabını beğenmedin mi? Cevaplar birbiriyle dövüşsün. Tek görev, farklı donanımlara sahip 64 alt-ajan, saldırı, karşılık ve hakem kararlarından oluşan eleme turnuvası, ayakta kalan tek cevap.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Samet Öztürk",
+    "url": "https://github.com/sametozturk01"
+  },
+  "homepage": "https://github.com/sametozturk01/clash-skill",
+  "repository": "https://github.com/sametozturk01/clash-skill",
+  "license": "MIT",
+  "keywords": ["claude-code", "claude-skills", "subagents", "multi-agent", "tournament", "prompting", "turkce", "clash"]
+}
